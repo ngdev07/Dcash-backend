@@ -13,7 +13,7 @@ class RegisterInputSerializer(serializers.Serializer):
 class UserOutputSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ("id", "username", "phone", "created_at")
+        fields = ("id", "username", "phone", "is_staff", "created_at")  # Ajout de is_staff
         read_only_fields = ("id", "created_at")
 
 class LoginInputSerializer(serializers.Serializer):
