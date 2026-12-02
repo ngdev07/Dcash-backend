@@ -1,0 +1,15 @@
+# Environnement
+.env
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+
+# Statiques générés
+staticfiles/
+
+# Système
+.DS_Store
+Thumbs.db
