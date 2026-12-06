@@ -1,9 +1,10 @@
 from django.contrib.auth import authenticate, get_user_model
 from django.db import IntegrityError
+from django.db.models import Count, Sum
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny,  IsAdminUser
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.conf import settings
 from rest_framework_simplejwt.exceptions import TokenError
@@ -116,3 +117,29 @@ def refresh_view(request):
         path="/",
     )
     return response
+
+@api_view(["GET"])
+@permission_classes([IsAdminUser])
+def admin_users_list_view(request):
+    # On récupère tous les users et on compte leurs relations
+    users = User.objects.annotate(
+        transactions_count=Count('transactions', distinct=True),
+        wallets_count=Count('wallets', distinct=True),
+        total_balance=Sum('wallets__balance')  # Bonus : le solde total de l'utilisateur
+    ).order_by("-date_joined")
+    
+    data = []
+    for u in users:
+        data.append({
+            "id": u.id,
+            "username": u.username,
+            "phone": u.phone,
+            "is_staff": u.is_staff,
+            "is_active": u.is_active,
+            "date_joined": u.date_joined,
+            "last_login": u.last_login,
+            "transactions_count": u.transactions_count,
+            "wallets_count": u.wallets_count,
+            "total_balance": u.total_balance or 0,
+        })
+    return Response(data)

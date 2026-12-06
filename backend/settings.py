@@ -41,7 +41,7 @@ if RENDER_EXTERNAL_HOSTNAME:
 
 
 
-CRSF_TRUSTED_ORIGINS = ["http://localhost:3000", "http://localhost:3000"]
+CRSF_TRUSTED_ORIGINS = ["http://localhost:3000", "http://localhost:3000","https://dcash-frontend.vercel.app/"]
 
 if RENDER_EXTERNAL_HOSTNAME:
     CRSF_TRUSTED_ORIGINS.append(f"https://{RENDER_EXTERNAL_HOSTNAME}")  
@@ -190,13 +190,15 @@ SIMPLE_JWT = {
 
 AUTH_COOKIE_ACCESS = 'access_token'
 AUTH_COOKIE_REFRESH = 'refresh_token'
-AUTH_COOKIE_SECURE = False  #true in production
-AUTH_COOKIE_SAMESITE = 'Lax'
-
+AUTH_COOKIE_SECURE = True  #true in production
+AUTH_COOKIE_SAMESITE = 'None'
+SESSION_COOKIE_SECURE = True  #true in production
+SESSION_COOKIE_SAMESITE = 'None'
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "https://dcash-frontend.vercel.app",
 ]
 
 CORS_ALLOW_CREDENTIALS = True
